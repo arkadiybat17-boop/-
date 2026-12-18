@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e16"><title>МАЙЯ: Город любит тайны</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#100e16;--panel:#1d1925;--panel2:#292331;--pink:#ff4d91;--rose:#ff9ec3;--gold:#f6cf80;--muted:#a99eaf;--line:#3d3343;--green:#8de1b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#6b2a51 0,transparent 35%),radial-gradient(ellipse at -20% 40%,#24204a 0,transparent 30%),var(--bg);color:#fff8fc;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:520px;margin:auto;padding:13px 14px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 15px}.logo{font-weight:1000;letter-spacing:1.4px;font-size:17px}.logo span{color:var(--pink)}.day{border:1px solid #67445a;background:#2c202d;color:var(--gold);border-radius:20px;padding:7px 10px;font-size:11px}
+.hero{min-height:205px;border-radius:24px;padding:18px;position:relative;overflow:hidden;background:linear-gradient(125deg,#55203d,#211b2c 72%);border:1px solid #75425e;box-shadow:0 16px 40px #0005,inset 0 1px #ffffff18}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-40px;top:24px;background:radial-gradient(circle at 35% 30%,#ffb7d4,#c43f7e 38%,#5a234b 70%);filter:drop-shadow(0 15px 20px #0008);opacity:.85}.hero:before{content:"";position:absolute;width:135px;height:190px;right:2px;top:26px;background:linear-gradient(110deg,#ffffff22,#0000 40%),linear-gradient(145deg,#f5c5d6,#8b416a 52%,#251a2d);clip-path:polygon(50% 0,75% 8%,90% 30%,100% 100%,0 100%,10% 30%,25% 8%);filter:drop-shadow(0 15px 15px #0009);z-index:1}.hero .kicker{font-size:9px;letter-spacing:2px;color:#ffabc9;font-weight:900}.hero h1{font-size:28px;line-height:1.03;margin:10px 0 8px;max-width:65%;position:relative;z-index:2}.hero p{font-size:12px;color:#e2cdd9;max-width:65%;margin:0;position:relative;z-index:2}.hero .heroemoji{position:absolute;right:42px;bottom:10px;font-size:65px;z-index:2;filter:drop-shadow(0 9px 8px #2b1028)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:11px 0}.stat{padding:10px;background:linear-gradient(145deg,#292330,#191720);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 12px #0003}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.5px}.stat b{font-size:15px}.section{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 8px}.section h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:11px}.card{background:linear-gradient(145deg,#25202d,#191720);border:1px solid var(--line);border-radius:18px;padding:13px;margin:9px 0;box-shadow:0 8px 22px #0003}.primary,.choice{width:100%;border:0;border-radius:13px;padding:13px;margin-top:9px;background:linear-gradient(135deg,#ff77ac,#ed3e82);color:#240e1b;font-weight:900;box-shadow:0 6px 16px #e73d8038}.choice{background:linear-gradient(145deg,#302a37,#24202b);border:1px solid #514353;color:#fff;text-align:left;box-shadow:inset 0 1px #ffffff0b}.choice small{display:block;color:#b9adbd;font-size:11px;font-weight:400;margin-top:4px}.phone{background:linear-gradient(160deg,#17141d,#0b0a10);border:1px solid #514451;border-radius:23px;padding:12px;box-shadow:0 12px 30px #0007}.phonehead{display:flex;align-items:center;gap:10px;border-bottom:1px solid #3a303e;padding:2px 2px 11px}.bubble{padding:10px 12px;border-radius:14px;margin:9px 0;max-width:90%;background:#302a36;font-size:13px}.bubble.me{margin-left:auto;background:linear-gradient(135deg,#963f6b,#71345c)}.portrait{width:66px;height:66px;flex:none;border-radius:19px;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle at 30% 20%,#f8c0d8,#ad477b 42%,#382139 80%);border:1px solid #a35c83;box-shadow:inset -8px -10px 20px #170e1c66,0 8px 15px #0006;transform:perspective(300px) rotateY(-7deg)}.portrait.blue{background:radial-gradient(circle at 30% 20%,#c2e7ff,#4c82a6 45%,#1a2337)}.portrait.gold{background:radial-gradient(circle at 30% 20%,#ffe4a8,#b57a45 48%,#34202a)}.person{display:flex;gap:12px;align-items:center}.person h3{margin:0 0 3px;font-size:14px}.person p{margin:0;color:var(--muted);font-size:11px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.tag{font-size:9px;padding:4px 7px;border-radius:15px;background:#392837;color:#f5b5d0}.bar{height:6px;background:#413747;border-radius:8px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#ff4d91,#ffcb82)}.nav{position:fixed;bottom:0;left:0;right:0;background:#17131ded;backdrop-filter:blur(14px);border-top:1px solid #3d3343;z-index:5}.navin{max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}.nav button{background:none;border:0;color:#a49aa9;font-size:10px;padding:4px}.nav button.active{color:#ff78ac}.nav i{font-style:normal;font-size:20px;display:block}.toast{display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#fff0f6;color:#27111d;padding:9px 15px;border-radius:20px;z-index:8;font-weight:900;white-space:nowrap}.row{display:flex;justify-content:space-between;align-items:center}.smallbtn{background:#302938;border:1px solid #504153;border-radius:10px;padding:7px 10px;color:#f7c6da;font-size:11px}.feeditem{border-bottom:1px solid #3b3340;padding:9px 0;font-size:12px}.feeditem:last-child{border:0}.location{border:1px solid #4a3b50;border-radius:15px;padding:11px;background:linear-gradient(120deg,#332638,#1d1b26);display:flex;gap:10px;align-items:center}.location .ico{font-size:25px}.location b{font-size:12px}.location small{display:block;color:var(--muted);font-size:10px}
+
+/* COLOR UPGRADE: vivid neon-noir / glossy 3D */
+:root{
+ --pink:#ff4fa3;--rose:#ffb1d5;--gold:#ffe18a;--muted:#c0b3cc;
+ --line:#62466f;--green:#9affd1;--panel:#241b35;--panel2:#352344;
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 4%,#7137a8aa 0,transparent 32%),
+  radial-gradient(ellipse at 92% 18%,#e63883aa 0,transparent 30%),
+  radial-gradient(ellipse at 50% 95%,#1d6b8c66 0,transparent 34%),
+  linear-gradient(145deg,#100d20,#1a1027 48%,#100e1d);
+ background-attachment:fixed;
+}
+.app{filter:drop-shadow(0 18px 38px #0005)}
+.logo{font-size:19px;text-shadow:0 0 18px #ff4fa388}
+.logo span{color:#ff75b5;text-shadow:0 0 16px #ff4fa3}
+.day{background:linear-gradient(135deg,#402347,#22223c);border-color:#a65a91;box-shadow:0 0 18px #ff4fa322,inset 0 1px #fff3}
+.hero{
+ background:linear-gradient(125deg,#7a245f 0%,#42245f 42%,#1d2b50 100%);
+ border:1px solid #c46ba8;
+ box-shadow:0 18px 42px #0008,0 0 30px #f34b9b22,inset 0 1px #ffffff38;
+}
+.hero:after{background:radial-gradient(circle at 30% 25%,#fff0c9 0,#ff86c0 20%,#c33e91 48%,#53317e 78%);box-shadow:0 0 30px #ff6ab988}
+.hero:before{background:linear-gradient(110deg,#ffffff55,#0000 40%),linear-gradient(145deg,#ffe0ef,#b65caa 48%,#29224c);filter:drop-shadow(0 18px 17px #080611)}
+.hero .kicker{color:#ffe0a6;text-shadow:0 0 12px #ffb95a88}
+.hero h1{text-shadow:0 3px 20px #160a25}
+.stats{gap:9px}
+.stat{
+ background:linear-gradient(145deg,#49305b,#27203e 60%,#1c1b31);
+ border:1px solid #77517e;box-shadow:0 9px 22px #0005,inset 0 1px #fff2;
+ position:relative;overflow:hidden
+}
+.stat:after{content:"";position:absolute;width:60px;height:60px;right:-25px;top:-28px;border-radius:50%;background:#ff8ac533;filter:blur(4px)}
+.stat b{color:#ffe2f0;text-shadow:0 0 12px #ff73b955}
+.card{
+ background:linear-gradient(145deg,#392447 0%,#27213d 55%,#1c1c32 100%);
+ border:1px solid #684c78;box-shadow:0 12px 25px #0005,inset 0 1px #ffffff12;
+}
+.section h2{text-shadow:0 0 14px #c46cff44}
+.primary{
+ background:linear-gradient(110deg,#ff70b6,#ff4f91 42%,#ffb45f);
+ color:#2b1027;box-shadow:0 8px 22px #f43c8a55,inset 0 1px #fff8;
+ text-shadow:0 1px #fff6;transition:transform .16s,filter .16s
+}
+.primary:active,.choice:active{transform:translateY(2px) scale(.99);filter:brightness(1.12)}
+.choice{
+ background:linear-gradient(130deg,#453052,#2a2948 65%,#25314b);
+ border:1px solid #775a86;box-shadow:0 7px 16px #0004,inset 0 1px #ffffff16;
+}
+.choice small{color:#d1c1df}
+.phone{
+ background:linear-gradient(155deg,#25203a,#17182b 55%,#21162e);
+ border:1px solid #81618a;box-shadow:0 15px 32px #0008,inset 0 1px #fff2;
+}
+.phonehead{border-color:#594565}
+.bubble{background:linear-gradient(135deg,#493650,#302942);border:1px solid #654b6b;box-shadow:0 4px 12px #0003}
+.bubble.me{background:linear-gradient(135deg,#bd438a,#713e9a);border-color:#d66db0;box-shadow:0 5px 16px #9b367955}
+.portrait{
+ border:1px solid #e08cbd;
+ box-shadow:inset -8px -10px 20px #170e1c66,0 9px 19px #0007,0 0 18px #ff6ca833;
+}
+.portrait.blue{border-color:#83c9ff;box-shadow:inset -8px -10px 20px #10172b88,0 9px 19px #0007,0 0 18px #56b8ff33}
+.portrait.gold{border-color:#ffda8b;box-shadow:inset -8px -10px 20px #24152b88,0 9px 19px #0007,0 0 18px #ffbd5833}
+.tag{background:linear-gradient(135deg,#58304f,#393054);border:1px solid #805071;color:#ffd2e7}
+.bar{background:#46344f}.bar span{background:linear-gradient(90deg,#ff4d9d,#b77cff,#66ddff)}
+.nav{background:linear-gradient(90deg,#1c1428ed,#22162fed,#151a30ed);border-top:1px solid #76517c;box-shadow:0 -8px 28px #08051199}
+.nav button.active{color:#ff8ac2;text-shadow:0 0 12px #ff5ba7}
+.nav i{filter:drop-shadow(0 2px 6px #ff70b555)}
+.location{background:linear-gradient(120deg,#503052,#292849 70%,#1c3045);border-color:#77577e;box-shadow:inset 0 1px #fff2}
+.smallbtn{background:linear-gradient(135deg,#4b3157,#292944);border-color:#77547e;color:#ffd2e7}
+.toast{box-shadow:0 8px 28px #0006;border:1px solid #f6a4cc}
+@media (prefers-reduced-motion:no-preference){
+ .hero:after{animation:glowPulse 5s ease-in-out infinite alternate}
+ .hero .heroemoji{animation:floatMaya 4s ease-in-out infinite}
+ .primary{animation:buttonGlow 4s ease-in-out infinite}
+}
+@keyframes glowPulse{from{filter:drop-shadow(0 10px 14px #0008) saturate(1)}to{filter:drop-shadow(0 10px 24px #ff5ca988) saturate(1.25)}}
+@keyframes floatMaya{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes buttonGlow{0%,100%{box-shadow:0 8px 22px #f43c8a44,inset 0 1px #fff8}50%{box-shadow:0 8px 28px #f43c8a77,inset 0 1px #fff8}}
+
+</style></head><body>
+<div class="app" id="app"></div><div class="toast" id="toast"></div>
+<nav class="nav"><div class="navin"><button data-tab="home" class="active"><i>🌆</i>Город</button><button data-tab="story"><i>📱</i>Телефон</button><button data-tab="people"><i>🫦</i>Персонажи</button><button data-tab="profile"><i>👛</i>Профиль</button></div></nav>
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const base={money:3200,rep:0,nerve:4,chapter:0,tab:"home",day:1,relations:{nika:0,lera:0,mark:0,sonya:0,artem:0},flags:{},feed:["Майя приехала в город. На карте 3 200 ₽ и ноль понятных планов."],inventory:["Старый телефон"],unlocked:["lera","mark"]};
+let s={...base,...JSON.parse(localStorage.getItem("maya3dSave")||"{}")};s.relations={...base.relations,...(s.relations||{})};
+const cast={
+lera:{name:"Лера Ким",job:"Подруга детства · стилистка",emoji:"💅",cls:"",desc:"Слишком громкая, слишком яркая и абсолютно незаменимая. Умеет превратить пакет из супермаркета в «винтажный образ» и знает всех входящих в клуб.",quote:"«Май, я не драматизирую. Я просто добавляю сюжету объём».",traits:["своя в доску","модница","хаос"],secret:"Мечтает открыть собственную студию, но боится, что никто не придёт.",line:"Я нашла вечеринку, где даже охрана выглядит богаче нас. И у меня есть план. Ну… набросок плана."},
+mark:{name:"Марк Орлов",job:"Наследник отельной империи",emoji:"🥀",cls:"gold",desc:"Красивый, язвительный и привыкший, что ему отвечают «да». У него безупречные костюмы и талант появляться ровно тогда, когда всё становится сложнее.",quote:"«Я не высокомерный. Просто у меня очень высокая точка обзора».",traits:["флирт","деньги семьи","красный флаг"],secret:"Устал быть фамилией на приглашении и хочет доказать, что может сделать что-то сам.",line:"Майя, ты единственная сегодня, кто не спросил, чей я сын. Это освежает."},
+nika:{name:"Ника Вольская",job:"Диджей · хозяйка ночных тусовок",emoji:"🪩",cls:"blue",desc:"Королева ночи с ледяным спокойствием. Может достать столик в закрытом клубе, но никогда не делает ничего просто так.",quote:"«Дорогая, я не опаздываю. Я создаю ожидание».",traits:["связи","холодный ум","ночная жизнь"],secret:"Когда-то её подставили партнёры. Теперь она проверяет людей прежде, чем впустить в свой круг.",line:"Слышала, ты умеешь устраивать шоу. Докажи, что это не только громкие сторис."},
+sonya:{name:"Соня Райт",job:"Блогер · конкурентка Майи",emoji:"📸",cls:"",desc:"Улыбка на миллион просмотров, память на каждую обиду и камера, которая всегда случайно включена.",quote:"«Я не завистливая. Я просто внимательно слежу за качеством чужого успеха».",traits:["соперница","соцсети","интриги"],secret:"Её идеальная жизнь держится на рекламных контрактах и страхе потерять аудиторию.",line:"Ой, Майя! Ты тоже здесь? Как… неожиданно. Надеюсь, сегодня у тебя получится попасть в кадр."},
+artem:{name:"Артём Лис",job:"Бармен · информатор поневоле",emoji:"🍸",cls:"gold",desc:"Саркастичный бармен, который слышит больше, чем говорит. Помнит любимый напиток каждого постоянного гостя и все их плохие решения.",quote:"«Я смешиваю коктейли, не чужие отношения. Хотя второе иногда проще».",traits:["наблюдательный","сарказм","секреты"],secret:"Он пишет анонимную колонку о городской ночной жизни и знает, кто кому врёт.",line:"Тебе как обычно? Хотя мы знакомы семь минут. Ладно, удиви меня."}
+};
+const chapters=[
+{title:"Сообщение в 00:17",place:"Хостел «Луна»",who:"mark",intro:"Номер без имени",chat:[["them","Неизвестный: Ты сегодня уронила чек возле кофейни. Я его подобрал. На обратной стороне был написан список желаний. Смело."],["me","Майя: Там было написано «квартира, деньги и чтоб бывший облысел». Это не список, это общественный запрос."],["them","Неизвестный: Марк. Завтра закрытая вечеринка. Нужна ведущая для благотворительного аукциона странных вещей. Оплата настоящая, вещи — почти."]],choices:[["Спросить имя организатора и условия","Сначала факты, потом блёстки.",900,2,0,"careful","Марк присылает договор и контакт организатора. Ты замечаешь пару странных пунктов, задаёшь вопросы — и получаешь честное предложение вести вечер."],["Ответить шуткой и согласиться на встречу","Флирт — не контракт, но начало разговора.",500,1,1,"flirt","Марк смеётся и назначает встречу в лобби отеля. Он явно привык к вниманию, но твоя наглость его зацепила."],["Отправить голосовое с отказом","Ты не обязана хвататься за каждую возможность.",250,1,0,"nope","Ты отказываешься. Зато Лера пишет, что у неё есть идея получше — и гораздо больше блёсток."]]},
+{title:"Блёстки, зависть и один микрофон",place:"Клуб «Неон»",who:"lera",chat:[["them","Лера: У меня два пропуска на «Неон». Один для меня, второй для тебя. Одежда — чёрное, серебро и выражение лица «я тут случайно владею зданием»."],["me","Майя: А если спросят, кто мы?"],["them","Лера: Скажем, что мы — культурная программа. И не трогай микрофон, пока я не скажу."]],choices:[["Выйти на сцену и провести мини-аукцион","Смешно, дерзко и по правилам.",2200,3,1,"stage","Ты превращаешь аукцион реквизита в комедийное шоу. Гости смеются, покупают лоты, а Ника замечает твою харизму."],["Помочь Лере со стилем и контактами","Командная работа — тоже суперсила.",1300,4,0,"friend","Вы собираете образы для гостей и знакомитесь с организаторами. Лера впервые говорит вслух, что хочет открыть студию."],["Поговорить с Никой у диджейского пульта","Узнать, кто здесь реально решает.",900,2,1,"nika","Ника не впечатляется громкими словами, но предлагает тебе организовать маленькое событие в её баре. Это шанс." ]]},
+{title:"Девушка из чужой сторис",place:"Терраса отеля «Орлов»",who:"sonya",chat:[["them","Соня: Майя, милая! Ты быстро освоилась. Только осторожнее: в этом городе все улыбаются, пока камера пишет."],["me","Майя: Спасибо за заботу. У тебя камера всегда пишет или только когда появляется сюжет?"],["them","Соня: Остро. Посмотрим, как ты справишься с настоящим вниманием. Сегодня презентация нового проекта. Увидимся."]],choices:[["Не вестись на провокацию и подготовить свою презентацию","Пусть результат говорит за тебя.",3000,4,0,"smart","Ты показываешь собственную идею городского шоу. Партнёры заинтересованы, а Соня впервые не находит, что сказать."],["Попросить Артёма рассказать, что происходит","У бармена всегда есть версия событий.",1700,3,1,"intel","Артём делится слухами, но напоминает: слухи — не доказательства. Ты проверяешь факты и не попадаешь в чужую ловушку."],["Ответить Соне публично с юмором","Если уж сцена — то твоя.",1200,2,2,"clapback","Твой остроумный ответ разлетается по соцсетям. Охваты растут, но Соня записывает твоё имя в личный список." ]]},
+{title:"Большая идея Майи",place:"Бар «Последний тост»",who:"artem",chat:[["them","Артём: Есть новость. Ника ищет человека для серии вечеров. Марк хочет вложиться. Лера хочет оформить зал. Соня… скорее всего, хочет всё это снять."],["me","Майя: То есть все хотят чего-то от меня. Прекрасно. Наконец-то нормальная рабочая атмосфера."],["them","Артём: Только выбери, кем ты будешь: лицом проекта, продюсером или человеком, который случайно нажал «опубликовать»."]],choices:[["Стать продюсером и собрать команду","Решать, а не ждать приглашения.",4500,5,1,"producer","Ты распределяешь роли, фиксируешь бюджет и запускаешь первое собственное шоу. Город начинает узнавать имя Майи."],["Сделать себя лицом проекта","Харизма тоже актив.",3500,4,2,"star","Ты становишься ведущей и лицом серии вечеринок. Камеры, приглашения и куча людей, которые внезапно всегда были твоими друзьями."],["Объединить всех и устроить финальный вечер","Самый рискованный вариант — и самый весёлый.",5000,6,2,"team","Ты миришь амбиции команды, превращая конкуренцию в шоу. Даже Соня признаёт, что это был хороший вечер. Почти комплимент."]]}
+];
+function save(){localStorage.setItem("maya3dSave",JSON.stringify(s));updateStats()}
+function updateStats(){let m=document.getElementById("money");if(m)m.textContent=s.money.toLocaleString("ru-RU")+" ₽";let r=document.getElementById("rep");if(r)r.textContent=s.rep+" ⭐";let n=document.getElementById("nerve");if(n)n.textContent=s.nerve+" ⚡"}
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",1700)}
+function header(){return `<div class="top"><div class="logo">МАЙЯ <span>✦</span> ГОРОД ЛЮБИТ ТАЙНЫ</div><div class="day">ДЕНЬ ${s.day}</div></div>`}
+function stats(){return `<div class="stats"><div class="stat"><small>КОШЕЛЁК</small><b id="money">${s.money.toLocaleString("ru-RU")} ₽</b></div><div class="stat"><small>РЕПУТАЦИЯ</small><b id="rep">${s.rep} ⭐</b></div><div class="stat"><small>НЕРВЫ</small><b id="nerve">${s.nerve} ⚡</b></div></div>`}
+function home(){let next=chapters[Math.min(s.chapter,3)];return `${header()}<div class="hero"><div class="kicker">ИНТЕРАКТИВНАЯ ИСТОРИЯ · СЕЗОН 1</div><h1>Город любит<br>красивые тайны.</h1><p>Майя приехала за новой жизнью. У города на неё другие планы.</p><div class="heroemoji">💋</div></div>${stats()}<div class="section"><h2>Куда отправимся?</h2><span class="muted">Твой следующий ход</span></div><div class="location"><div class="ico">📍</div><div><b>${s.chapter>=4?"Сезон завершён":next.place}</b><small>${s.chapter>=4?"Ты стала частью городской легенды":"Там уже назревает история"}</small></div></div><div class="card"><div class="row"><b>${s.chapter>=4?"Финал сезона":`Глава ${s.chapter+1}. ${next.title}`}</b><span class="tag">${s.chapter>=4?"ФИНАЛ":"НОВАЯ СЦЕНА"}</span></div><p class="muted">${s.chapter>=4?"У Майи теперь есть имя, связи и собственная история.":"Выбирай реплики, строй отношения и смотри, как меняется город."}</p><button class="primary" onclick="go('story')">${s.chapter>=4?"Посмотреть итоги":"Открыть телефон →"}</button></div><div class="section"><h2>Городской чат</h2><span class="muted">Последние события</span></div><div class="card">${s.feed.slice(-3).reverse().map(x=>`<div class="feeditem">${x}</div>`).join("")}</div>`}
+function story(){if(s.chapter>=4)return `${header()}<div class="hero"><div class="kicker">ФИНАЛ СЕЗОНА</div><h1>Теперь это<br>твой город.</h1><p>Майя больше не ждёт, когда её заметят. Она сама создаёт события.</p><div class="heroemoji">👑</div></div>${stats()}<div class="card"><h3>Итоги сезона</h3><p class="muted">Ты прошла 4 главы, заработала ${(s.money-3200).toLocaleString("ru-RU")} ₽ и собрала репутацию ${s.rep}. История Майи только начинается.</p><button class="primary" onclick="resetGame()">Начать сезон заново</button></div>`;let c=chapters[s.chapter],p=cast[c.who];return `${header()}${stats()}<div class="section"><h2>Глава ${s.chapter+1} · ${c.title}</h2><span class="tag">${c.place}</span></div><div class="phone"><div class="phonehead"><div class="portrait ${p.cls}">${p.emoji}</div><div><b>${p.name}</b><div class="muted">${p.job} · онлайн</div></div></div>${c.chat.map(x=>`<div class="bubble ${x[0]==="me"?"me":""}">${x[1]}</div>`).join("")}<div class="muted">●●● печатает…</div></div><div class="section"><h2>Что ответит Майя?</h2><span class="muted">Выбор меняет отношения</span></div>${c.choices.map((ch,i)=>`<button class="choice" onclick="choose(${i})">${ch[0]}<small>${ch[1]}</small></button>`).join("")}`}
+function choose(i){let c=chapters[s.chapter],ch=c.choices[i],who=c.who;s.money+=ch[2];s.rep+=ch[3];s.nerve=Math.max(0,Math.min(10,s.nerve+ch[4]));s.relations[who]=(s.relations[who]||0)+1;s.flags[ch[5]]=true;s.feed.push("Глава "+(s.chapter+1)+": "+ch[6]);s.chapter++;s.day++;save();document.getElementById("app").innerHTML=`${header()}${stats()}<div class="card"><div class="section"><h2>✨ Последствия</h2><span class="tag">ТВОЙ ВЫБОР</span></div><p>${ch[6]}</p><div class="divider"></div><div class="row"><span class="muted">Игровая награда</span><b style="color:var(--gold)">+${ch[2].toLocaleString("ru-RU")} ₽</b></div><div class="row"><span class="muted">Репутация</span><b>+${ch[3]} ⭐</b></div><div class="row"><span class="muted">Близость с ${cast[who].name}</span><b>+1 💗</b></div><button class="primary" onclick="go('story')">Продолжить историю →</button></div>`;toast("Выбор сохранён")}
+function people(){return `${header()}<div class="section"><h2>Твой круг общения</h2><span class="muted">5 персонажей</span></div>${Object.entries(cast).map(([id,p])=>`<div class="card"><div class="person"><div class="portrait ${p.cls}">${p.emoji}</div><div style="flex:1"><h3>${p.name}</h3><p>${p.job}</p><div class="tags">${p.traits.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div></div><p class="muted" style="font-size:12px;margin:11px 0">${p.desc}</p><div style="font-style:italic;color:#e9b8ce;font-size:12px">“${p.quote}”</div><div class="row" style="margin-top:12px"><span class="muted">Отношения</span><b>${s.relations[id]||0} 💗</b></div><div class="bar"><span style="width:${Math.min(100,(s.relations[id]||0)*25)}%"></span></div><button class="choice" onclick="talk('${id}')">Открыть переписку →</button></div>`).join("")}`}
+function talk(id){let p=cast[id];let extra=(s.relations[id]||0)>0?"Ты уже немного знакома с Майей. Разговор становится теплее.":"Пока вы только присматриваетесь друг к другу.";document.getElementById("app").innerHTML=`${header()}<div class="phone"><div class="phonehead"><div class="portrait ${p.cls}">${p.emoji}</div><div><b>${p.name}</b><div class="muted">в сети · личные сообщения</div></div></div><div class="bubble">${p.line}</div><div class="bubble me">Майя: Я смотрю, у тебя всегда найдётся история.</div><div class="bubble">${p.quote}</div><p class="muted">${extra}</p><button class="primary" onclick="go('people')">Назад к персонажам</button></div>`}
+function profile(){return `${header()}<div class="section"><h2>Профиль Майи</h2><span class="tag">VIP? ПОКА НЕТ</span></div><div class="card"><div class="person"><div class="portrait">💋</div><div><h2 style="margin:0">Майя</h2><div class="muted">Главная героиня · амбиции без инструкции</div></div></div>${stats()}<div class="row"><span class="muted">Пройдено глав</span><b>${s.chapter}/4</b></div><div class="bar"><span style="width:${s.chapter*25}%"></span></div><div class="divider"></div><b>Сумка Майи</b>${s.inventory.map(x=>`<div class="feeditem">👜 ${x}</div>`).join("")}<div class="divider"></div><b>Дневник</b>${s.feed.slice(-5).reverse().map(x=>`<div class="feeditem">${x}</div>`).join("")}<button class="choice" onclick="resetGame()">↻ Начать сначала</button></div>`}
+function go(tab){s.tab=tab;save();render()}
+function resetGame(){if(!confirm("Сбросить историю Майи?"))return;s={...base,relations:{...base.relations},flags:{},feed:[base.feed[0]],inventory:[...base.inventory]};save();go("home")}
+function render(){let t=s.tab||"home";document.getElementById("app").innerHTML=t==="home"?home():t==="story"?story():t==="people"?people():profile();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t))}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));render();
+</script></body></html>
